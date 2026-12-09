@@ -1,0 +1,204 @@
+# Configuración de Pages CMS para la web de Letraherida (Hugo)
+
+media:
+  input: static/uploads
+  output: /uploads
+
+i18n:
+  default: es
+  locales:
+    - code: es
+      label: Castellano
+    - code: en
+      label: English
+    - code: cat
+      label: Català
+    - code: eus
+      label: Euskara
+
+settings:
+  content:
+    merge: true
+
+content:
+  - name: portada
+    label: Portada
+    type: file
+    path: content/_index.md
+    i18n:
+      scheme: files
+      path:
+        type: filename
+        position: suffix
+        default: explicit
+    fields:
+      - name: portadaClaim1
+        label: Claim (palabra 1)
+        type: string
+      - name: portadaClaim2
+        label: Claim (palabra 2)
+        type: string
+      - name: portadaClaim3
+        label: Claim (palabra 3)
+        type: string
+      - name: portadaAgencia
+        label: Subtítulo de la agencia
+        type: string
+      - name: portadaContactoTlf
+        label: Contacto 1
+        type: string
+      - name: portadaContactoTlf2
+        label: Contacto 2
+        type: string
+      - name: contactoEmail
+        label: Email de contacto
+        type: string
+      - name: servicios
+        label: Título de la sección Servicios
+        type: string
+      - name: seccionCaseStudy
+        label: Mostrar la sección de trabajos (case studies)
+        type: boolean
+
+  - name: servicios
+    label: Servicios
+    type: collection
+    path: content/servicios
+    view:
+      fields: [Title, weight]
+      default: { sort: weight, order: asc }
+    i18n:
+      scheme: files
+      path:
+        type: filename
+        position: suffix
+        default: omit
+    fields:
+      - name: Title
+        label: Nombre interno
+        type: string
+      - name: weight
+        label: Orden
+        type: number
+      - name: body
+        label: Texto
+        type: rich-text
+
+  - name: posts
+    label: Trabajos (case studies)
+    type: collection
+    path: content/posts
+    view:
+      fields: [title, nombreDelCliente, ordenPost]
+    i18n:
+      scheme: files
+      path:
+        type: filename
+        position: suffix
+        default: explicit
+    fields:
+      - name: title
+        label: Título interno
+        type: string
+      - name: nombreDelCliente
+        label: Nombre del cliente
+        type: string
+      - name: date
+        label: Fecha
+        type: date
+      - name: ordenPost
+        label: Orden (1, 2, 3...)
+        type: string
+      - name: subtitulo
+        label: Subtítulo
+        type: string
+      - name: destacado1
+        label: Destacado 1
+        type: string
+      - name: destacado2
+        label: Destacado 2
+        type: string
+      - name: destacado3
+        label: Destacado 3
+        type: string
+      - name: destacado4
+        label: Destacado 4
+        type: string
+      - name: destacado5
+        label: Destacado 5
+        type: string
+      - name: destacado6
+        label: Destacado 6
+        type: string
+      - name: destacado7
+        label: Destacado 7
+        type: string
+      - name: destacado8
+        label: Destacado 8
+        type: string
+      - name: destacado9
+        label: Destacado 9
+        type: string
+      - name: destacado10
+        label: Destacado 10
+        type: string
+      - name: body
+        label: Texto
+        type: rich-text
+
+  - name: manifiesto
+    label: Manifiesto
+    type: file
+    path: content/manifiesto/manifiesto.md
+    i18n:
+      scheme: files
+      path:
+        type: filename
+        position: suffix
+        default: omit
+    fields:
+      - name: title
+        label: Título
+        type: string
+      - name: body
+        label: Texto
+        type: rich-text
+
+  - name: somos
+    label: Somos
+    type: file
+    path: content/somos/somos.md
+    i18n:
+      scheme: files
+      path:
+        type: filename
+        position: suffix
+        default: omit
+    fields:
+      - name: title
+        label: Título
+        type: string
+      - name: body
+        label: Texto
+        type: rich-text
+
+  - name: clientes
+    label: Clientes
+    type: file
+    path: content/clientes/clientes.md
+    i18n:
+      scheme: files
+      path:
+        type: filename
+        position: suffix
+        default: omit
+    fields:
+      - name: title
+        label: Título
+        type: string
+      - name: subtitulo
+        label: Subtítulo
+        type: string
+      - name: body
+        label: Lista de clientes
+        type: rich-text
